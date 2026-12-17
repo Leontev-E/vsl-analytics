@@ -1,0 +1,20 @@
+services:
+  vsl-analytics:
+    build: .
+    container_name: vsl-analytics
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${VSL_PORT:-18876}:18876"
+    environment:
+      VSL_CONFIG: /etc/vsl-analytics/config.json
+      VSL_DB_PATH: /var/lib/vsl-analytics/events.sqlite3
+      VSL_TIMEZONE: ${VSL_TIMEZONE:-Europe/Moscow}
+      VSL_TIMEZONE_LABEL: ${VSL_TIMEZONE_LABEL:-МСК}
+      VSL_BRAND_NAME: ${VSL_BRAND_NAME:-VSL-аналитика}
+      VSL_BRAND_SUBTITLE: ${VSL_BRAND_SUBTITLE:-Воронки и удержание}
+      VSL_TRACKER_NAME: ${VSL_TRACKER_NAME:-Трекер}
+      VSL_POSTBACK_SECRET: ${VSL_POSTBACK_SECRET:-}
+      VSL_AUTO_REGISTER: ${VSL_AUTO_REGISTER:-0}
+    volumes:
+      - ./config:/etc/vsl-analytics:ro
+      - ./data:/var/lib/vsl-analytics

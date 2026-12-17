@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@font-face {
+  font-family: "Onest";
+  src: url("./assets/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Light theme only (owner preference): HeroUI tokens from the default theme. */
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* ---- charts: plain SVG on HeroUI tokens -------------------------------- */
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+  outline: none;
+  font-size: 12px;
+}
+.chart-svg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.chart-svg text {
+  fill: var(--muted);
+  font-family: var(--font-sans);
+}
+.chart-svg .axis-sub {
+  fill: color-mix(in oklab, var(--muted) 70%, transparent);
+  font-size: 0.86em;
+}
+.chart-grid {
+  stroke: var(--separator);
+  stroke-width: 1;
+}
+.chart-reference {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart-area {
+  fill: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+.chart-bar {
+  fill: color-mix(in oklab, var(--accent) 72%, var(--surface));
+}
+.chart-median {
+  stroke: var(--foreground);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.55;
+}
+.chart-form {
+  stroke: var(--success);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.marker-label {
+  font-size: 11px;
+  font-weight: 600;
+}
+.chart-svg .chart-median-label {
+  fill: var(--foreground);
+}
+.chart-svg .chart-form-label {
+  fill: color-mix(in oklab, var(--success) 80%, var(--foreground));
+}
+.chart-focus {
+  stroke: var(--foreground);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+.chart-dot {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.chart-bubble-box {
+  fill: var(--overlay);
+  stroke: var(--border);
+  filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.08));
+}
+.chart-svg .chart-bubble-head {
+  fill: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+}
+.chart-svg .chart-bubble-sub {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.chart-axis-pill-box {
+  fill: var(--accent);
+}
+.chart-svg .chart-axis-pill-text {
+  fill: var(--accent-foreground);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* daily series */
+.series-clicks { stroke: var(--muted); stroke-dasharray: 2 3; }
+.series-opens { stroke: var(--accent); }
+.series-plays { stroke: color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+.series-completions { stroke: var(--warning); }
+.series-form { stroke: var(--success); stroke-dasharray: 5 3; }
+.daily-bar { stroke: none; }
+.daily-bar.series-clicks { fill: color-mix(in oklab, var(--muted) 40%, var(--surface)); }
+.daily-bar.series-opens { fill: var(--accent); }
+.daily-bar.series-plays { fill: color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+.daily-bar.series-completions { fill: var(--warning); }
+.daily-bar.series-form { fill: var(--success); }
+.lead-bar-svg { fill: color-mix(in oklab, var(--success) 70%, var(--surface)); }
+.chart-svg .daily-leads { fill: var(--success); font-weight: 600; }
+
+/* heat strip: one cell per 1% of the video */
+.heat-cell { fill: var(--accent); cursor: pointer; }
+.heat-cell.heat-missing { fill: var(--surface-tertiary); fill-opacity: 1; }
+.heat-cell[data-in-scope="false"] { opacity: 0.35; }
+.heat-cell[data-selected="true"] { stroke: var(--foreground); stroke-width: 1.5; }
+
+/* sparkline and radial */
+.spark-line { fill: none; stroke: var(--accent); stroke-width: 1.75; stroke-linejoin: round; }
+.spark-dot { fill: var(--accent); }
+.radial-track { fill: none; stroke: var(--surface-tertiary); stroke-width: 6; }
+.radial-value { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
+.radial-play { fill: var(--accent); }
+
+/* leads by depth */
+.lead-bar-track { fill: var(--surface-secondary); }
+.lead-bar-fill { fill: color-mix(in oklab, var(--accent) 35%, var(--surface)); }
+.lead-bar-conv { fill: var(--success); }
+
+@media (max-width: 640px) {
+  .chart-svg .axis-sub { display: none; }
+  .chart-svg { font-size: 15px; }
+  .chart-svg .chart-bubble-head { font-size: 17px; }
+  .chart-svg .chart-bubble-sub { font-size: 14px; }
+  .chart-svg .chart-axis-pill-text { font-size: 15px; }
+  .marker-label { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

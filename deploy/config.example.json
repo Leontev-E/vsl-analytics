@@ -1,0 +1,35 @@
+{
+  "brand_name": "VSL-аналитика",
+  "brand_subtitle": "Воронки и удержание",
+  "tracker_name": "Трекер",
+  "timezone": "Europe/Moscow",
+  "timezone_label": "МСК",
+  "token_secret": "REPLACE_WITH_64_HEX_CHARS_FROM_INIT_CONFIG",
+  "cookie_secret": "REPLACE_WITH_64_HEX_CHARS_FROM_INIT_CONFIG",
+  "password_salt": "REPLACE_WITH_32_HEX_CHARS",
+  "password_hash": "REPLACE_WITH_SCRYPT_HEX",
+  "postback_secret": "REPLACE_WITH_RANDOM_POSTBACK_SECRET",
+  "auto_register": true,
+  "auto_registry_path": "/var/lib/vsl-analytics/auto-registry.json",
+  "catalog_socket": "",
+  "cors_origins": [
+    "https://landing.example.com"
+  ],
+  "public_token_origins": [
+    "https://landing.example.com"
+  ],
+  "db_path": "/var/lib/vsl-analytics/events.sqlite3",
+  "secure_cookie": true,
+  "registry": {
+    "de-glucocare-vsl": {
+      "name": "101 · DE GlucoCare Plus - VSL HLS",
+      "offer_id": 101,
+      "offer_name": "DE GlucoCare Plus - VSL HLS",
+      "selector": "auto-bunny",
+      "activationSelector": "",
+      "formSelector": "form",
+      "discovery": true,
+      "nativeMedia": true
+    }
+  }
+}

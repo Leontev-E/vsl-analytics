@@ -1,0 +1,22 @@
+# Hardened Apache2 reverse proxy snippet for VSL Funnel Analytics
+# Requires: a2enmod proxy proxy_http headers rewrite
+
+<LocationMatch "/\.(?!well-known)">
+    Require all denied
+</LocationMatch>
+
+<FilesMatch "\.(bak|old|orig|save|swp|sql|sqlite|sqlite3|disabled|env)$">
+    Require all denied
+</FilesMatch>
+
+ProxyPreserveHost On
+RequestHeader set X-Forwarded-Proto expr=%{REQUEST_SCHEME}
+RequestHeader unset X-Real-IP
+RequestHeader unset X-Forwarded-For
+
+ProxyPass /_vsl/ http://127.0.0.1:18876/ timeout=10
+ProxyPassReverse /_vsl/ http://127.0.0.1:18876/
+
+<Location /_vsl/>
+    Header always set X-Robots-Tag "noindex, nofollow"
+</Location>

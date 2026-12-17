@@ -1,0 +1,32 @@
+[Unit]
+Description=VSL Funnel Analytics Tracker Catalog Synchronizer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/vsl-analytics
+ExecStart=/usr/bin/python3 /opt/vsl-analytics/tools/catalog_sync.py --credentials /etc/vsl-analytics/tracker-api.json --root /var/www/lander --config /etc/vsl-analytics/config.json --projection /etc/vsl-analytics/client.json --registry /etc/vsl-analytics/registry.json --ledger /etc/vsl-analytics/catalog-ledger.json --tracker keitaro --timezone Europe/Moscow --interval 300
+Restart=on-failure
+RestartSec=20
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/vsl-analytics
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=192M
+CPUQuota=20%
+TasksMax=8
+LimitNOFILE=64
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

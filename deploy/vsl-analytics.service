@@ -1,0 +1,30 @@
+[Unit]
+Description=VSL Funnel Analytics Collector & Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=vsl-analytics
+Group=vsl-analytics
+Environment=VSL_CONFIG=/etc/vsl-analytics/config.json
+WorkingDirectory=/opt/vsl-analytics
+ExecStart=/usr/bin/python3 /opt/vsl-analytics/backend/server.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/vsl-analytics
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=256M
+CPUQuota=50%
+TasksMax=40
+LimitNOFILE=128
+
+[Install]
+WantedBy=multi-user.target
