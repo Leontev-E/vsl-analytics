@@ -38,7 +38,7 @@ jobs:
       - name: Install & test frontend
         working-directory: app
         run: |
-          npm ci
+          npm install --no-audit --no-fund
           npm test
           npm run build
           npm run build:demo

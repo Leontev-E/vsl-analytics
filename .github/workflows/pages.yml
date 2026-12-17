@@ -30,7 +30,7 @@ jobs:
       - name: Build demo bundle
         working-directory: app
         run: |
-          npm ci
+          npm install --no-audit --no-fund
           npm run build:demo
       - name: Publish dist-demo to gh-pages branch
         run: |
